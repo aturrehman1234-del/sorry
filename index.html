@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffe8f0">
+  <meta name="description" content="A little animated world of sorry, made with love for someone very special.">
+  <title>A Little World of SORRY... Just for You ❤️🥺</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 57C13 44 5 33 5 22 5 12 13 6 21 6c5 0 9 2 11 6 2-4 6-6 11-6 8 0 16 6 16 16 0 11-8 22-27 35Z' fill='%23ff6f9c'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#apology">Skip to my apology</a>
+
+  <!-- dreamy ambient background -->
+  <div class="aurora" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+    <span class="blob blob-4"></span>
+  </div>
+  <canvas id="sky" class="sky" aria-hidden="true"></canvas>
+
+  <!-- custom heart cursor -->
+  <div class="cursor" id="heartCursor" aria-hidden="true">
+    <svg viewBox="0 0 48 48" focusable="false">
+      <defs>
+        <radialGradient id="cursorHeart" cx="34%" cy="28%" r="80%">
+          <stop offset="0" stop-color="#ff9db8"></stop>
+          <stop offset=".55" stop-color="#f4436f"></stop>
+          <stop offset="1" stop-color="#c51f4b"></stop>
+        </radialGradient>
+        <linearGradient id="cursorArrow" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stop-color="#8b5a3c"></stop>
+          <stop offset=".5" stop-color="#f7d7a3"></stop>
+          <stop offset="1" stop-color="#a9784f"></stop>
+        </linearGradient>
+      </defs>
+      <path d="M24 43C10.5 33.5 3.8 25.7 3.8 17.6c0-6 4.5-10.3 10-10.3 3.5 0 6.6 1.7 8.3 4.5l1.9 3 1.9-3c1.7-2.8 4.8-4.5 8.3-4.5 5.5 0 10 4.3 10 10.3 0 8.1-6.7 15.9-20.2 25.4Z" fill="url(#cursorHeart)" stroke="#fff2f6" stroke-width="1.4"></path>
+      <ellipse cx="14.5" cy="15" rx="3.6" ry="5" fill="#fff" opacity=".42" transform="rotate(-32 14.5 15)"></ellipse>
+      <g stroke-linecap="round">
+        <path d="M4 44 43 5" stroke="#6f452e" stroke-width="3.4"></path>
+        <path d="M4 44 43 5" stroke="url(#cursorArrow)" stroke-width="2.1"></path>
+        <path d="M43 5 35.5 6.8 43.6 15Z" fill="#f9dca9" stroke="#8a5b3b" stroke-width="1.1" stroke-linejoin="round"></path>
+        <path d="M4 44 1.5 38.5M4 44 9.5 46.5M4 44 6.4 38.6" stroke="#f2c98d" stroke-width="2.2"></path>
+      </g>
+    </svg>
+  </div>
+  <div class="cursor-sparkles" id="cursorSparkles" aria-hidden="true"></div>
+
+  <!-- little glowing apology hearts, one in every corner -->
+  <nav class="corner-hearts" aria-label="Little apology notes hidden around the page">
+    <button class="wish-heart" type="button" data-wish="0" style="--heart:#ff7da5;--delay:-1.2s" aria-label="Open a little apology note: About my words" aria-haspopup="dialog">
+      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 56C14 43 6 33 6 22.5 6 13.5 13 7 21.5 7c4.6 0 8.7 2.2 10.5 5.4C33.8 9.2 37.9 7 42.5 7 51 7 58 13.5 58 22.5 58 33 50 43 32 56Z" fill="currentColor"/><ellipse cx="21" cy="21" rx="5" ry="7" fill="#fff" opacity=".45" transform="rotate(-32 21 21)"/></svg>
+    </button>
+    <button class="wish-heart" type="button" data-wish="1" style="--heart:#b49bff;--delay:-3.4s" aria-label="Open a little apology note: About your feelings" aria-haspopup="dialog">
+      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 56C14 43 6 33 6 22.5 6 13.5 13 7 21.5 7c4.6 0 8.7 2.2 10.5 5.4C33.8 9.2 37.9 7 42.5 7 51 7 58 13.5 58 22.5 58 33 50 43 32 56Z" fill="currentColor"/><ellipse cx="21" cy="21" rx="5" ry="7" fill="#fff" opacity=".45" transform="rotate(-32 21 21)"/></svg>
+    </button>
+    <button class="wish-heart" type="button" data-wish="2" style="--heart:#7fbcff;--delay:-2.1s" aria-label="Open a little apology note: About missing you" aria-haspopup="dialog">
+      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 56C14 43 6 33 6 22.5 6 13.5 13 7 21.5 7c4.6 0 8.7 2.2 10.5 5.4C33.8 9.2 37.9 7 42.5 7 51 7 58 13.5 58 22.5 58 33 50 43 32 56Z" fill="currentColor"/><ellipse cx="21" cy="21" rx="5" ry="7" fill="#fff" opacity=".45" transform="rotate(-32 21 21)"/></svg>
+    </button>
+    <button class="wish-heart" type="button" data-wish="3" style="--heart:#ff9db8;--delay:-4.2s" aria-label="Open a little apology note: About being gentler" aria-haspopup="dialog">
+      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 56C14 43 6 33 6 22.5 6 13.5 13 7 21.5 7c4.6 0 8.7 2.2 10.5 5.4C33.8 9.2 37.9 7 42.5 7 51 7 58 13.5 58 22.5 58 33 50 43 32 56Z" fill="currentColor"/><ellipse cx="21" cy="21" rx="5" ry="7" fill="#fff" opacity=".45" transform="rotate(-32 21 21)"/></svg>
+    </button>
+    <button class="wish-heart" type="button" data-wish="4" style="--heart:#c9a7ff;--delay:-2.7s" aria-label="Open a little apology note: About doing better" aria-haspopup="dialog">
+      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 56C14 43 6 33 6 22.5 6 13.5 13 7 21.5 7c4.6 0 8.7 2.2 10.5 5.4C33.8 9.2 37.9 7 42.5 7 51 7 58 13.5 58 22.5 58 33 50 43 32 56Z" fill="currentColor"/><ellipse cx="21" cy="21" rx="5" ry="7" fill="#fff" opacity=".45" transform="rotate(-32 21 21)"/></svg>
+    </button>
+    <button class="wish-heart" type="button" data-wish="5" style="--heart:#ff8fb0;--delay:-0.6s" aria-label="Open a little apology note: About no pressure" aria-haspopup="dialog">
+      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 56C14 43 6 33 6 22.5 6 13.5 13 7 21.5 7c4.6 0 8.7 2.2 10.5 5.4C33.8 9.2 37.9 7 42.5 7 51 7 58 13.5 58 22.5 58 33 50 43 32 56Z" fill="currentColor"/><ellipse cx="21" cy="21" rx="5" ry="7" fill="#fff" opacity=".45" transform="rotate(-32 21 21)"/></svg>
+    </button>
+  </nav>
+
+  <header class="site-head">
+    <span class="brand" aria-hidden="true">🧸 a little world of sorry</span>
+    <button class="music-btn" id="musicBtn" type="button" aria-pressed="false" title="Soft instrumental music is off by default">
+      <span class="equalizer" id="equalizer" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+      <span class="music-label" id="musicLabel">Play a soft song</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <p class="eyebrow reveal">for the one who holds my heart</p>
+      <h1 id="heroTitle" class="reveal">
+        A Little World of <span class="grad">SORRY</span><span class="dots">...</span><br>
+        <span class="soft">Just for You</span>
+        <span class="emoji" aria-hidden="true">❤️🥺</span>
+      </h1>
+      <p class="lede reveal">A tiny corner of the internet where my heart gets to speak — softly, honestly, and with absolutely no pressure.</p>
+
+      <div class="scene-card reveal">
+        <span class="float-sticker sticker-1" aria-hidden="true">🎀</span>
+        <span class="float-sticker sticker-2" aria-hidden="true">🌸</span>
+        <span class="float-sticker sticker-3" aria-hidden="true">✨</span>
+        <span class="float-sticker sticker-4" aria-hidden="true">🫧</span>
+        <div class="speech" aria-hidden="true">I'm r-really sorry… 🥺</div>
+        <div class="scene" data-char="scene"></div>
+        <p class="scene-caption">Bubu &amp; Dudu built this little world just to say it properly.</p>
+      </div>
+
+      <p class="hint reveal">tap the glowing hearts around you <span aria-hidden="true">💗</span></p>
+      <a class="scroll-cue" href="#apology">
+        <span>read my heart</span>
+        <span class="chev" aria-hidden="true">↓</span>
+      </a>
+    </section>
+
+    <!-- APOLOGY -->
+    <section class="section" id="apology" aria-labelledby="apologyTitle">
+      <div class="section-head reveal">
+        <p class="eyebrow">the part I needed to say out loud</p>
+        <h2 id="apologyTitle">The words I owe you</h2>
+        <p class="section-sub">Not excuses. Just the truth, written slowly and meant completely.</p>
+      </div>
+
+      <article class="apology-card reveal">
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <div class="apology-body">
+          <p class="first">I'm really sorry for everything. I know that sometimes my actions and words may have hurt you, and I genuinely regret that.</p>
+          <p>I don't want to keep repeating the same mistakes. I want to understand you better, respect your feelings, and become a better person through my actions.</p>
+          <p>I cannot promise that I'll be perfect, but I promise to keep learning, improving, and making sincere efforts to change.</p>
+          <p>You mean so much to me, and I never want you to feel that your feelings don't matter.</p>
+          <p class="final-line">Please forgive me if your heart is ready. <span aria-hidden="true">❤️</span></p>
+        </div>
+        <p class="signature">— with all my heart, always</p>
+        <span class="card-sticker cs-1" aria-hidden="true">🧸</span>
+        <span class="card-sticker cs-2" aria-hidden="true">💐</span>
+        <span class="card-sticker cs-3" aria-hidden="true">🫶</span>
+      </article>
+
+      <p class="gentle-note reveal">No deadline. No expectation. Read this whenever your heart feels ready. <span aria-hidden="true">🤍</span></p>
+    </section>
+
+    <!-- LETTER + MEMORY -->
+    <section class="section" id="letter" aria-labelledby="letterTitle">
+      <div class="section-head reveal">
+        <p class="eyebrow">folded with shaky hands</p>
+        <h2 id="letterTitle">A letter &amp; a memory</h2>
+        <p class="section-sub">There is a photo tucked inside — a small reminder of how much you mean to me.</p>
+      </div>
+
+      <div class="envelope-stage reveal">
+        <button class="envelope" id="envelope" type="button" aria-expanded="false" aria-controls="letterPanel" aria-label="Open my handwritten letter and the photo inside">
+          <span class="env-shadow" aria-hidden="true"></span>
+          <span class="env-back" aria-hidden="true">
+            <span class="env-to">to: you, always</span>
+            <span class="env-stamp">❤</span>
+            <span class="env-lines"><i></i><i></i><i></i></span>
+          </span>
+          <span class="env-front" aria-hidden="true"></span>
+          <span class="env-flap" aria-hidden="true"></span>
+          <span class="env-seal" aria-hidden="true">❤</span>
+          <span class="env-ribbon" aria-hidden="true"></span>
+          <span class="env-tap" aria-hidden="true">tap to open</span>
+        </button>
+        <p class="env-hint">a handwritten letter is waiting inside <span aria-hidden="true">💌</span></p>
+      </div>
+
+      <div class="letter-reveal" id="letterPanel" aria-hidden="true">
+        <div class="letter-clip">
+          <article class="letter-paper" aria-labelledby="letterHeading">
+            <span class="paper-tape" aria-hidden="true"></span>
+            <p class="letter-kicker">my dearest,</p>
+            <h3 id="letterHeading" class="letter-heading">if my sorry had a shape, it would be this</h3>
+            <div class="letter-grid">
+              <div class="letter-text">
+                <p>I've rewritten this letter in my head a hundred times. Every version starts the same way: I'm sorry. Not the hurried kind, not the kind that wants something back — the quiet, grown-up kind that finally understands.</p>
+                <p>I'm sorry for the moments you had to carry alone. For the times I listened to reply instead of to understand. For making your soft heart feel like it had to be stronger than it should ever have to be.</p>
+                <p>I don't want to just say I'll change. I want you to see it in the small things — in my patience, in my honesty, in the way I show up for you.</p>
+                <p>You don't owe me a smile today. But if you ever look at this photo and remember us, I hope you also remember this: you were always worth being gentle with.</p>
+              </div>
+              <figure class="polaroid">
+                <span class="photo-wrap">
+                  <img src="assets/memory.jpeg" width="720" height="435" alt="A personal photograph of a memory that is kept close to the heart" loading="lazy" decoding="async" fetchpriority="low" onerror="this.closest('.photo-wrap').classList.add('photo-missing')">
+                  <span class="photo-fallback" aria-hidden="true">❤️</span>
+                  <span class="photo-tape" aria-hidden="true"></span>
+                </span>
+                <figcaption>a memory I keep safe in my heart</figcaption>
+              </figure>
+            </div>
+            <p class="letter-sign">with all my love, and no expectation,<br><span>— always yours</span></p>
+            <span class="letter-sticker" aria-hidden="true">🧸💌</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANSWER -->
+    <section class="section" id="answer" aria-labelledby="answerTitle">
+      <div class="answer-card reveal">
+        <span class="answer-sticker a-s1" aria-hidden="true">💋</span>
+        <span class="answer-sticker a-s2" aria-hidden="true">💗</span>
+        <span class="answer-sticker a-s3" aria-hidden="true">✨</span>
+        <div class="kiss-bear" data-char="bearkiss"></div>
+        <p class="eyebrow">and now, the only important part</p>
+        <h2 id="answerTitle">Your heart, your pace.</h2>
+        <p class="answer-copy">You don't owe me forgiveness. Whatever you feel right now is allowed, and I'd rather have your honesty than a smile you had to force.</p>
+
+        <div class="answer-actions">
+          <button class="btn btn-primary" id="forgiveBtn" type="button">
+            <span aria-hidden="true">❤️</span> Tap if you forgive me
+          </button>
+          <button class="btn btn-soft" id="timeBtn" type="button" aria-expanded="false" aria-controls="timePanel">
+            <span aria-hidden="true">🥺</span> I need some time
+          </button>
+        </div>
+
+        <div class="time-panel" id="timePanel" hidden>
+          <span class="time-heart" aria-hidden="true">🤍</span>
+          <h3>Take all the time you need. Your feelings matter.</h3>
+          <p>I'll be here — no questions, no rushing, no pressure. Whenever you're ready, I'm ready to listen.</p>
+          <button class="btn btn-tiny" id="timeClose" type="button">Okay, thank you</button>
+        </div>
+
+        <p class="answer-footnote">Made with love, not demands. <span aria-hidden="true">🫶</span></p>
+        <p class="sr-only" id="liveRegion" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="footer-bear" data-char="heart" aria-hidden="true"></div>
+    <p>a little world of sorry... just for you <span aria-hidden="true">❤️</span></p>
+    <p class="tiny">no pressure, no timer, no conditions — only love.</p>
+  </footer>
+
+  <!-- wish modal -->
+  <dialog class="modal" id="wishDialog" aria-labelledby="wishHeading">
+    <div class="modal-card">
+      <button class="modal-close" type="button" data-close aria-label="Close this little note">×</button>
+      <div class="wish-char" id="wishChar" aria-hidden="true"></div>
+      <span class="wish-sticker" id="wishSticker" aria-hidden="true">💌</span>
+      <p class="wish-kicker">a little note from my heart</p>
+      <h3 id="wishHeading">I'm sorry.</h3>
+      <p class="wish-message" id="wishMessage"></p>
+      <p class="wish-sign">— always, me</p>
+      <button class="btn btn-soft btn-small" type="button" data-close>Keep this one in my heart</button>
+    </div>
+  </dialog>
+
+  <!-- celebration modal -->
+  <dialog class="modal modal-celebrate" id="celebrateDialog" aria-labelledby="celebrateHeading">
+    <div class="fx-layer dialog-fx" id="fxLayer" aria-hidden="true"></div>
+    <div class="modal-card celebrate-card">
+      <button class="modal-close" type="button" data-close aria-label="Close the celebration">×</button>
+      <div class="celebrate-char" data-char="hug" aria-hidden="true"></div>
+      <p class="wish-kicker">my whole heart just skipped a beat</p>
+      <h3 id="celebrateHeading">Thank you for giving my heart a home. <span aria-hidden="true">❤️</span></h3>
+      <p class="wish-message">I won't take this chance lightly. I'll keep learning, keep listening, and keep choosing you — gently, every day. And if you ever need time again, that's okay too.</p>
+      <p class="wish-sign">— yours, trying every single day</p>
+      <button class="btn btn-primary btn-small" type="button" data-close>I'll keep trying, promise 🤍</button>
+    </div>
+  </dialog>
+
+  <script src="js/characters.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
